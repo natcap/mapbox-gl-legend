@@ -132,11 +132,13 @@ export default class MapboxLegendControl implements IControl {
 
     checklayer.addEventListener("click", function (e) {
       // @ts-ignore
-      //const _id = `${e.target?.value}-outline`;  // this line disables layer enabling/disabling - why?
       const _id = e.target?.value;
+      // @ts-ignore
+      const _outline_id = `${e.target?.value}-outline`;  // polygons have both a fill and an outline layer; need to toggle visibility of both
       // @ts-ignore
       const _checked = e.target?.checked;
       this_.changeLayerVisibility(_id, _checked);
+      this_.changeLayerVisibility(_outline_id, _checked);
     });
     td.appendChild(checklayer);
 
